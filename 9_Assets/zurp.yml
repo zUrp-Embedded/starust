@@ -1,0 +1,28 @@
+name: starust
+tagline: A Rust toolkit for astrophotography, from the camera's raw FITS frame to the linear stack.
+slogan: The same result, to the bit.
+category: Rust library
+section: libraries
+status: wip
+
+description:
+  - >-
+    starust prepares the raw frames (dark, hot pixels, demosaicing), detects and measures the stars,
+    aligns and stacks live, during the session, and solves the astrometry. Each stage is an
+    independent library, and five command-line tools drive them.
+  - >-
+    Its ground rule is the bit: the same computation returns exactly the same bits on 1 thread as on
+    N threads, on the portable path as on the vectorized paths (SSE4.1, AVX2, NEON), and on the CPU
+    as on the GPU (CUDA today; Metal in progress).
+  - >-
+    It aims at speed on consumer hardware, from the Raspberry Pi 5 to a PC with an NVIDIA card, and
+    it is proven on real machines: Intel and AMD x86, Apple M1, Raspberry Pi 5, and NVIDIA cards.
+    It is a prototype, version 0.1.0, not published yet.
+
+poster: starust.webp
+posterAlt: >-
+  A failed engineering drawing of a launch vehicle mounted upside down on its pad, nose cone on the
+  ground and flames pointing at the sky, stamped APPROVED, signed without looking.
+accent: '#e8641b'
+
+installCommand: cargo add --git https://github.com/zUrp-Embedded/starust-foo starstack

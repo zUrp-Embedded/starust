@@ -1,9 +1,17 @@
-# starust
+<!-- zurp-readme-header:begin — paste this block once, never again: the poster and the badges update themselves at each build of the site — do not edit it -->
+<div align="center">
 
-**Date**: 2026-11-30
-**Last revised**: 2026-11-30
-**Status**: draft — the presentation of a prototype, to be adjusted before the first release
-**Referenced by**: —
+<a href="https://zurp-embedded.github.io/starust/"><img src="9_Assets/starust.webp" alt="zUrp Embedded product poster" width="420"></a>
+
+![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fzurp-embedded.github.io%2Fbrand%2Fstatus%2Fstarust.json)
+![software licence](https://zurp-embedded.github.io/brand/badges/starust/software.svg)
+![hardware licence](https://zurp-embedded.github.io/brand/badges/starust/hardware.svg)
+
+</div>
+
+<!-- zurp-readme-header:end -->
+
+# starust
 
 > **starust is a prototype, version 0.1.0, not published yet.** This page describes it as it stands;
 > the speed figures are provisional, and the install commands below do not work yet.
@@ -153,3 +161,11 @@ Apache License 2.0, and the statement that its files were modified, in a `NOTICE
 - [docs/tools.md](docs/tools.md): the five command-line tools and their options.
 - [docs/formats.md](docs/formats.md): the exchange formats.
 - [docs/performance.md](docs/performance.md): the speed and memory figures, with their dates.
+
+<!-- zurp-readme-footer:begin — paste this block once, at the end of the README, never again: the plate and the signature update themselves at each build of the site — do not edit it -->
+<p align="center"><a href="https://zurp-embedded.github.io/"><img src="https://zurp-embedded.github.io/brand/zurp-plate.webp" alt="zUrp Embedded corporate logotype" width="400"></a></p>
+
+<p align="center"><img src="https://zurp-embedded.github.io/brand/signature.png" alt="zUrp Embedded signature" width="400"></p>
+
+<p align="center"><a href="https://zurp-embedded.github.io/">Website</a> · <a href="https://github.com/zUrp-Embedded">GitHub organisation</a></p>
+<!-- zurp-readme-footer:end -->

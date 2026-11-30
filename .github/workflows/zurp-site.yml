@@ -1,0 +1,27 @@
+# .github/workflows/zurp-site.yml
+# Signale au site zurp-embedded.github.io que ce dépôt a changé : il relit sa fiche (9_Assets/),
+# ses releases et ses licences, se redéploie, puis réécrit le README de l'org.
+name: Signal the zUrp Embedded site
+
+on:
+  release:
+    types: [published, unpublished, deleted]
+  push:
+    branches: [main]
+    paths:
+      - '9_Assets/**'
+      - 'LICENSE'
+      - 'LICENSE-HARDWARE'
+      - '.github/workflows/zurp-site.yml'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Signal the site (zurp-catalog)
+        env:
+          GH_TOKEN: ${{ secrets.ZURP_SITE_DISPATCH }}
+        run: gh api repos/zUrp-Embedded/zurp-embedded.github.io/dispatches -f event_type=zurp-catalog
