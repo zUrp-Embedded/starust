@@ -1,0 +1,8 @@
+{
+  "_schema": "lcars/declaration",
+  "declared_at": "2026-11-30",
+  "declared_by": "starfleet",
+  "justification": "Carte choisie par l'humain : « crée un nouveau projet embedded/code \"starust\" avec le lien vers zurp-embedded ».",
+  "pipeline_default": "code",
+  "upstream": "https://github.com/zUrp-Embedded/starust"
+}
