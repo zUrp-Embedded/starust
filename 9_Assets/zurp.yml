@@ -25,4 +25,91 @@ posterAlt: >-
   ground and flames pointing at the sky, stamped APPROVED, signed without looking.
 accent: '#e8641b'
 
+measurements:
+  conditions:
+    machine: Intel Core i7-7700HQ, 4 cores / 8 threads, laptop, Linux
+    runs: 1
+    statistic: >-
+      Total over the measurement window divided by the frames received; median for the latency
+    date: 2026-11-25
+    commit: '516779d'
+  results:
+    - quantity: Energy per frame at 80 % load (CPU package, net of idle)
+      value: 11.47
+      unit: J
+      protocol: BENCHMARKS.md#package-energy-per-frame
+      reference:
+        name: ALS (Python, als-app fork)
+        value: 14.31
+        better: lower
+    - quantity: DRAM energy per frame at 80 % load (net of idle)
+      value: 0.44
+      unit: J
+      protocol: BENCHMARKS.md#dram-energy-per-frame
+      reference:
+        name: ALS (Python, als-app fork)
+        value: 0.83
+        better: lower
+    - quantity: Frames processed per second at 80 % load
+      value: 2.53
+      unit: frames/s
+      protocol: BENCHMARKS.md#frames-per-second
+      reference:
+        name: ALS (Python, als-app fork)
+        value: 1.56
+        better: higher
+    - quantity: Median live latency at 80 % load
+      value: 320.2
+      unit: ms
+      protocol: BENCHMARKS.md#median-live-latency
+    - quantity: Peak memory (RSS) at 80 % load
+      value: 664
+      unit: MB
+      protocol: BENCHMARKS.md#peak-memory
+
+fileStatus:
+  - state: done
+    text: >-
+      The CPU stack: preparation, star detection, alignment, registration, and accumulation with
+      sigma rejection.
+  - state: done
+    text: Live stacking, during the session, at a given frame cadence.
+  - state: done
+    text: >-
+      Bit-identical results across thread counts, SIMD paths (SSE4.1, AVX2, NEON) and platforms
+      (x86-64 Linux and Windows, Apple M1, Raspberry Pi 5).
+  - state: done
+    text: >-
+      The CUDA path on NVIDIA cards, bit-identical to the CPU (proven on Pascal and Blackwell).
+  - state: done
+    text: The hot-pixel map.
+  - state: done
+    text: FITS reading.
+  - state: done
+    text: >-
+      starsolve's `solve` (plate solving) and `bench` commands, bit-for-bit equivalent to the solver
+      of Asterion v0.5.0.
+  - state: in-progress
+    text: The Metal path on Apple Silicon (bit-identical prototype, being integrated).
+  - state: in-progress
+    text: Reducing the memory footprint.
+  - state: in-progress
+    text: starsolve's index generator, `starindex`.
+  - state: not-started
+    text: Rendering (stretch, colour, display).
+  - state: not-started
+    text: Release binaries for each platform.
+  - state: not-started
+    text: >-
+      A starsolve command line aligned with the other starust tools (`--threads`, `--config`,
+      `--output`, `--record`).
+  - state: out-of-scope
+    text: AMD GPU acceleration; AMD cards run on the CPU path.
+  - state: out-of-scope
+    text: macOS on Intel.
+  - state: out-of-scope
+    text: >-
+      Image reading in starsolve (that is the job of `startract`), ASTAP files, and deep-sky object
+      catalogs.
+
 installCommand: cargo add --git https://github.com/zUrp-Embedded/starust-foo starstack
