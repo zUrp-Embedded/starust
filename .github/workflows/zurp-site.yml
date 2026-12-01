@@ -1,7 +1,9 @@
-# .github/workflows/zurp-site.yml
-# Signale au site zurp-embedded.github.io que ce dépôt a changé : il relit sa fiche (9_Assets/),
-# ses releases et ses licences, se redéploie, puis réécrit le README de l'org.
-name: Signal the zUrp Embedded site
+# .github/workflows/zurp-site.yml — copied as is from readme-kit/zurp-site.yml of zUrp-Embedded/.github:
+# do not edit it, the build of the site compares it with that file and reports a difference.
+#
+# Signals the site of zUrp-Embedded that this repository changed: the site reads it again (its sheet, its
+# releases, its files) and deploys itself — https://zurp-embedded.github.io/
+name: Signal the site
 
 on:
   release:
@@ -10,7 +12,6 @@ on:
     branches: [main]
     paths:
       - '9_Assets/**'
-      - 'LICENSE'
       - 'LICENSE-HARDWARE'
       - '.github/workflows/zurp-site.yml'
   workflow_dispatch:

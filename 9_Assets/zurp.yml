@@ -4,6 +4,8 @@ slogan: The same result, to the bit.
 category: Rust library
 section: libraries
 status: wip
+kinds: [software]
+docs: https://github.com/zUrp-Embedded/starust/tree/main/docs
 
 description:
   - >-

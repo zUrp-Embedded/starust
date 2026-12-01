@@ -259,7 +259,7 @@ jobs:
   #   · `<step>`, ceux de ce job, dans l'ordre :
   # >>> projet : steps mesurés
   #     `checkout`, `garde-des-actions`, `portee-du-diff`, `deja-vert`, `posture`,
-  #     `documentation-seule`, `suite`, `job` ; un projet y ajoute, à leur place, ceux des steps
+  #     `documentation-seule`, `suite`, `controle-zurp`, `job` ; un projet y ajoute, à leur place, ceux des steps
   #     qu'il pose.
   # <<< projet : steps mesurés
   #   · Les grandeurs, chacune avec son unité dans son nom :
@@ -691,6 +691,15 @@ jobs:
       # Les steps du projet qui suivent sa suite (une vérification d'après la suite, un build, un
       # artefact), entre les marques `projet : après la suite`, avec le `if:` de « Suite ».
       # >>> projet : après la suite
+      # Le contrôle des membres de zUrp-Embedded : le step de readme-kit/member-check.yml de
+      # zUrp-Embedded/.github. Le build du site cherche sa ligne `node`, telle quelle, dans ce
+      # fichier : ne la modifie pas. Il télécharge le contrôle à chaque run, rougit sur une erreur
+      # du contrôle, et passe avec un avertissement « NO CHECK RAN » quand le réseau manque.
+      - name: Check of zUrp-Embedded
+        if: steps.scope.outputs.doc_only != 'true' && steps.green.outputs.already_green != 'true'
+        shell: bash scripts/ci/mesure.sh run controle-zurp {0}
+        run: |
+          node --input-type=module -e 'import{mkdtempSync as m,writeFileSync as w}from"node:fs";import{tmpdir as t}from"node:os";import{join as j}from"node:path";import{spawnSync as s}from"node:child_process";const u="https://raw.githubusercontent.com/zUrp-Embedded/.github/HEAD/readme-kit/check/",f=["member-check.mjs","zurp-o-matic.yml"],d=m(j(t(),"member-check-"));try{for(const n of f){const r=await fetch(u+n,{signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error("HTTP "+r.status+" for "+u+n);w(j(d,n),Buffer.from(await r.arrayBuffer()))}}catch(e){console.log("::warning title=zurp-o-matic::NO CHECK RAN - the check of the organisation could not be fetched from "+u+" ("+(e.cause?.code??e.cause?.message??e.message)+") - this step passes without it");process.exit(0)}const g=process.env.GITHUB_REPOSITORY;process.exit(s(process.execPath,[j(d,f[0]),"--config",j(d,f[1]),...(g?["--repo",g.split("/").pop()]:[])],{stdio:"inherit"}).status??1)'
       # <<< projet : après la suite
       - name: Mesure — job
         if: always()
