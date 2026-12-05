@@ -1,30 +1,54 @@
 name: starust
-tagline: A Rust toolkit for astrophotography, from the camera's raw FITS frame to the linear stack.
-slogan: The same result, to the bit.
-category: Rust library
+tagline:
+  en: A Rust toolkit for astrophotography, from the camera's raw FITS frame to the linear stack.
+  fr: Une boîte à outils en Rust pour l'astrophotographie, de la brute FITS de la caméra à la pile linéaire.
+slogan:
+  en: The same result, to the bit.
+  fr: Le même résultat, au bit près.
+category:
+  en: Rust library
+  fr: Bibliothèque Rust
 section: libraries
 status: wip
 kinds: [software]
 docs: https://github.com/zUrp-Embedded/starust/tree/main/docs
 
 description:
-  - >-
-    starust prepares the raw frames (dark, hot pixels, demosaicing), detects and measures the stars,
-    aligns and stacks live, during the session, and solves the astrometry. Each stage is an
-    independent library, and five command-line tools drive them.
-  - >-
-    Its ground rule is the bit: the same computation returns exactly the same bits on 1 thread as on
-    N threads, on the portable path as on the vectorized paths (SSE4.1, AVX2, NEON), and on the CPU
-    as on the GPU (CUDA today; Metal in progress).
-  - >-
-    It aims at speed on consumer hardware, from the Raspberry Pi 5 to a PC with an NVIDIA card, and
-    it is proven on real machines: Intel and AMD x86, Apple M1, Raspberry Pi 5, and NVIDIA cards.
-    It is a prototype, version 0.1.0, not published yet.
+  en:
+    - >-
+      starust prepares the raw frames (dark, hot pixels, demosaicing), detects and measures the
+      stars, aligns and stacks live, during the session, and solves the astrometry. Each stage is an
+      independent library, and five command-line tools drive them.
+    - >-
+      Its ground rule is the bit: the same computation returns exactly the same bits on 1 thread as
+      on N threads, on the portable path as on the vectorized paths (SSE4.1, AVX2, NEON), and on the
+      CPU as on the GPU (CUDA, with Metal in progress).
+    - >-
+      It aims at speed on consumer hardware, from the Raspberry Pi 5 to a PC with an NVIDIA card,
+      and it is proven on real machines: Intel and AMD x86, Apple M1, Raspberry Pi 5, and NVIDIA
+      cards. It is a prototype, not published yet.
+  fr:
+    - >-
+      starust prépare les brutes (dark, pixels chauds, dématriçage), détecte et mesure les étoiles,
+      aligne et empile en direct, pendant la session, et résout l'astrométrie. Chaque étape est une
+      bibliothèque indépendante, et cinq outils en ligne de commande les pilotent.
+    - >-
+      Sa règle de fond est le bit : un même calcul rend exactement les mêmes bits à 1 fil comme à
+      N fils, sur le chemin portable comme sur les chemins vectorisés (SSE4.1, AVX2, NEON), et sur le
+      CPU comme sur le GPU (CUDA, et Metal en cours).
+    - >-
+      Elle vise la vitesse sur du matériel grand public, du Raspberry Pi 5 au PC avec une carte
+      NVIDIA, et elle est prouvée sur des machines réelles : x86 Intel et AMD, Apple M1,
+      Raspberry Pi 5 et cartes NVIDIA. C'est un prototype, pas encore publié.
 
 poster: starust.webp
-posterAlt: >-
-  A failed engineering drawing of a launch vehicle mounted upside down on its pad, nose cone on the
-  ground and flames pointing at the sky, stamped APPROVED, signed without looking.
+posterAlt:
+  en: >-
+    A failed engineering drawing of a launch vehicle mounted upside down on its pad, nose cone on the
+    ground and flames pointing at the sky, stamped APPROVED, signed without looking.
+  fr: >-
+    Un plan d'ingénieur raté : un lanceur monté à l'envers sur son pas de tir, la coiffe au sol et
+    les flammes pointées vers le ciel, tamponné APPROVED, signé sans regarder.
 accent: '#e8641b'
 
 measurements:
@@ -70,48 +94,96 @@ measurements:
       protocol: BENCHMARKS.md#peak-memory
 
 fileStatus:
-  - state: done
-    text: >-
-      The CPU stack: preparation, star detection, alignment, registration, and accumulation with
-      sigma rejection.
-  - state: done
-    text: Live stacking, during the session, at a given frame cadence.
-  - state: done
-    text: >-
-      Bit-identical results across thread counts, SIMD paths (SSE4.1, AVX2, NEON) and platforms
-      (x86-64 Linux and Windows, Apple M1, Raspberry Pi 5).
-  - state: done
-    text: >-
-      The CUDA path on NVIDIA cards, bit-identical to the CPU (proven on Pascal and Blackwell).
-  - state: done
-    text: The hot-pixel map.
-  - state: done
-    text: FITS reading.
-  - state: done
-    text: >-
-      starsolve's `solve` (plate solving) and `bench` commands, bit-for-bit equivalent to the solver
-      of Asterion v0.5.0.
-  - state: in-progress
-    text: The Metal path on Apple Silicon (bit-identical prototype, being integrated).
-  - state: in-progress
-    text: Reducing the memory footprint.
-  - state: in-progress
-    text: starsolve's index generator, `starindex`.
-  - state: not-started
-    text: Rendering (stretch, colour, display).
-  - state: not-started
-    text: Release binaries for each platform.
-  - state: not-started
-    text: >-
-      A starsolve command line aligned with the other starust tools (`--threads`, `--config`,
-      `--output`, `--record`).
-  - state: out-of-scope
-    text: AMD GPU acceleration; AMD cards run on the CPU path.
-  - state: out-of-scope
-    text: macOS on Intel.
-  - state: out-of-scope
-    text: >-
-      Image reading in starsolve (that is the job of `startract`), ASTAP files, and deep-sky object
-      catalogs.
+  en:
+    - state: done
+      text: >-
+        The CPU stack: preparation, star detection, alignment, registration, and accumulation with
+        sigma rejection.
+    - state: done
+      text: Live stacking, during the session, at a given frame cadence.
+    - state: done
+      text: >-
+        Bit-identical results across thread counts, SIMD paths (SSE4.1, AVX2, NEON) and platforms
+        (x86-64 Linux and Windows, Apple M1, Raspberry Pi 5).
+    - state: done
+      text: >-
+        The CUDA path on NVIDIA cards, bit-identical to the CPU (proven on Pascal and Blackwell).
+    - state: done
+      text: The hot-pixel map.
+    - state: done
+      text: FITS reading.
+    - state: done
+      text: >-
+        starsolve's `solve` (plate solving) and `bench` commands, bit-for-bit equivalent to the
+        solver of Asterion v0.5.0.
+    - state: in-progress
+      text: The Metal path on Apple Silicon (bit-identical prototype, being integrated).
+    - state: in-progress
+      text: Reducing the memory footprint.
+    - state: in-progress
+      text: starsolve's index generator, `starindex`.
+    - state: not-started
+      text: Rendering (stretch, colour, display).
+    - state: not-started
+      text: Release binaries for each platform.
+    - state: not-started
+      text: >-
+        A starsolve command line aligned with the other starust tools (`--threads`, `--config`,
+        `--output`, `--record`).
+    - state: out-of-scope
+      text: AMD GPU acceleration; AMD cards run on the CPU path.
+    - state: out-of-scope
+      text: macOS on Intel.
+    - state: out-of-scope
+      text: >-
+        Image reading in starsolve (that is the job of `startract`), ASTAP files, and deep-sky
+        object catalogs.
+  fr:
+    - state: done
+      text: >-
+        La pile sur CPU : préparation, détection des étoiles, alignement, recalage, et accumulation
+        avec rejet sigma.
+    - state: done
+      text: L'empilement en direct, pendant la session, à une cadence de brutes donnée.
+    - state: done
+      text: >-
+        Des résultats identiques au bit quels que soient le nombre de fils, le chemin SIMD (SSE4.1,
+        AVX2, NEON) et la plateforme (x86-64 Linux et Windows, Apple M1, Raspberry Pi 5).
+    - state: done
+      text: >-
+        Le chemin CUDA sur les cartes NVIDIA, identique au bit au CPU (prouvé sur Pascal et
+        Blackwell).
+    - state: done
+      text: La carte des pixels chauds.
+    - state: done
+      text: La lecture FITS.
+    - state: done
+      text: >-
+        Les commandes `solve` (résolution astrométrique) et `bench` de starsolve, équivalentes bit
+        pour bit au solveur d'Asterion v0.5.0.
+    - state: in-progress
+      text: Le chemin Metal sur Apple Silicon (prototype identique au bit, en cours d'intégration).
+    - state: in-progress
+      text: La réduction de l'empreinte mémoire.
+    - state: in-progress
+      text: Le générateur d'index de starsolve, `starindex`.
+    - state: not-started
+      text: Le rendu (étirement, couleur, affichage).
+    - state: not-started
+      text: Des binaires de release pour chaque plateforme.
+    - state: not-started
+      text: >-
+        Une ligne de commande de starsolve alignée sur les autres outils de starust (`--threads`,
+        `--config`, `--output`, `--record`).
+    - state: out-of-scope
+      text: L'accélération sur GPU AMD ; les cartes AMD passent par le chemin CPU.
+    - state: out-of-scope
+      text: macOS sur Intel.
+    - state: out-of-scope
+      text: >-
+        La lecture d'images dans starsolve (c'est le travail de `startract`), les fichiers ASTAP et
+        les catalogues d'objets du ciel profond.
 
-installCommand: cargo add --git https://github.com/zUrp-Embedded/starust-foo starstack
+installCommand:
+  en: cargo add --git https://github.com/zUrp-Embedded/starust-foo starstack
+  fr: cargo add --git https://github.com/zUrp-Embedded/starust-foo starstack
