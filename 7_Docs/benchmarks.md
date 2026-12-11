@@ -3,7 +3,7 @@
 **Date**: 2026-11-30
 **Last revised**: 2026-11-30
 **Status**: draft — figures for the showcase, to be re-measured at the first release
-**Referenced by**: [9_Assets/zurp.yml](9_Assets/zurp.yml) (the `protocol` link of each measurement)
+**Referenced by**: [9_Assets/zurp.yml](../9_Assets/zurp.yml) (the `protocol` link of each measurement)
 
 The [starust page](https://zurp-embedded.github.io/starust/) of the zUrp Embedded site shows five
 measurements. This file says how each one was obtained, and what you cannot replay from this
@@ -80,7 +80,7 @@ The frames received, divided by the duration of the window: 3,032 frames in 1,20
 This is a capacity measured at 80 % load, not a maximum speed. The offered rate comes from each
 program's capacity measured the day before (316 ms of service per frame for starust, 0.513 s with
 rejection for ALS), multiplied by 0.8. It is therefore not comparable with the stacking throughput
-of [docs/performance.md](docs/performance.md), which stacks a whole set as fast as it can, on a later
+of [performance.md](performance.md), which stacks a whole set as fast as it can, on a later
 version.
 
 ## Median live latency

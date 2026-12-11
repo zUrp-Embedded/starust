@@ -32,16 +32,17 @@ name: CI
 # vide, motif qu'il ne sait pas lire), il ne rend rien et la suite joue : un faux vert est pire que
 # du temps perdu.
 #
-# ⚠ LE RUN QUOTIDIEN DE `main` NE REJOUE PAS UN COMMIT DÉJÀ VERT : C'EST L'AUTRE MOITIÉ DU `if:`.
-# `main` ne tourne pas à chaque fusion : la CI de PR a joué la tête, et le commit de merge est joué
-# une fois par jour, par `schedule:`, sur la pointe de `main`. Le step « Déjà vert sur ce commit »
-# lit, avec le jeton du job, le dernier run de ce `ci.yml` sur `main`. Il ne rend
-# `already_green=true` que si ce run est terminé, `success`, sur le même commit, et d'un
-# déclencheur qui ne connaît pas le chemin court de la doc (`schedule`, `workflow_dispatch`) : un
-# jour sans fusion ne coûte alors rien. Il nomme dans son log le run où la suite a passé. Rouge,
-# annulé, en cours, absent, autre commit, API muette ou réponse illisible : il ne rend rien et la
-# suite joue. Un vert de `main` veut donc toujours dire qu'une suite a passé sur ce commit — c'est
-# ce que lit la fleet, qui prend le dernier run terminé de `main` pour son verdict.
+# ⚠ AUCUN RUN NE REJOUE UN COMMIT DÉJÀ VERT : C'EST L'AUTRE MOITIÉ DU `if:`. Sous tout déclencheur
+# (`pull_request`, `workflow_dispatch`, `schedule`), le step « Déjà vert sur ce commit » lit, avec
+# le jeton du job, les autres runs de ce `ci.yml` sur ce commit, toute branche et tout déclencheur
+# confondus. Il ne rend `already_green=true` que si le plus récent d'entre eux est terminé en
+# `success` : le run d'une PR dont l'essai `ci_trial` est vert sur la même tête, ou le run quotidien
+# d'un `main` qui n'a pas bougé, ne coûte alors rien. Il nomme dans son log le run qu'il reprend.
+# Aucun autre run, run rouge, annulé ou en cours, page incomplète, API muette ou réponse
+# illisible : il ne rend rien et la suite joue. Les `trial-*.yml` et `probe-*.yml` ne comptent pas,
+# et un run ne se reprend jamais lui-même. Un vert dit donc qu'un run de `ci.yml` a conclu en
+# `success` sur ce commit, pas forcément que la suite y a joué : c'est le journal du run repris qui
+# le dit — y compris pour le dernier run terminé de `main`, que la fleet prend pour son verdict.
 #
 # Ce qu'il NE FAUT PAS faire pour « optimiser » : un `paths-ignore:` sur `on:`, ou un `if:` sur le
 # JOB. Le workflow ou le job ne tournerait pas, aucun statut `CI / *` ne serait rendu (un job sauté
@@ -192,9 +193,10 @@ name: CI
 # clé lit l'image (apt, Playwright) prépare une nouvelle entrée au premier job sur l'autre image.
 
 # Une branche de PR tourne UNE fois (pull_request). main tourne une fois par jour (schedule, la
-# nuit UTC), sur sa pointe, et pas sur chaque fusion : le step « Déjà vert sur ce commit » saute la
-# suite quand cette pointe a déjà son vert. `workflow_dispatch` : l'essai CI d'un producteur
-# (`ci_trial`) lance ce workflow sur sa branche de livraison avant d'ouvrir la PR.
+# nuit UTC), sur sa pointe, et pas sur chaque fusion. `workflow_dispatch` : l'essai CI d'un
+# producteur (`ci_trial`) lance ce workflow sur sa branche de livraison avant d'ouvrir la PR. Sous
+# chacun, le step « Déjà vert sur ce commit » saute la suite quand le plus récent des autres runs
+# de ce `ci.yml` sur le même commit est vert.
 on:
   schedule:
     - cron: "17 2 * * *"
@@ -498,8 +500,9 @@ jobs:
           echo "doc_only=true" >>"$GITHUB_OUTPUT"
           exit 0
           }
-      # Le run quotidien de `main` ne rejoue pas un commit dont le vert est acquis. Le jeton est
-      # celui que la forge donne à tout job : aucun secret du dépôt.
+      # Aucun run ne rejoue un commit dont le plus récent des autres runs de ce `ci.yml` est vert,
+      # quel que soit son déclencheur. Le jeton est celui que la forge donne à tout job : aucun
+      # secret du dépôt.
       - name: Déjà vert sur ce commit
         id: green
         shell: bash scripts/ci/mesure.sh run deja-vert {0}
@@ -510,21 +513,15 @@ jobs:
           # Ce script ne porte aucune expression d'Actions, pas même en commentaire : ce qu'il lit
           # arrive par l'environnement.
           #
-          # Il ne rend `already_green=true` qu'à la toute fin, sous `schedule`, quand le dernier
-          # autre run de ce `ci.yml` sur `main` est terminé, `success`, sur ce même commit et d'un
-          # déclencheur qui joue toujours la suite sur `main`. Toute autre sortie, y compris une
-          # panne de ce script, laisse la sortie vide, et le step de test joue la suite.
+          # Il ne rend `already_green=true` qu'à la toute fin, quand le plus récent des autres runs
+          # de ce `ci.yml` sur ce commit (toute branche, tout déclencheur) est terminé en `success`.
+          # Toute autre sortie, y compris une panne de ce script, laisse la sortie vide, et le step
+          # de test joue la suite.
           {
           set +e
           set -f
 
           suite() { echo "Déjà vert ? non — la suite joue : $*"; exit 0; }
-
-          event="${GITHUB_EVENT_NAME:-}"
-          if [ "$event" != "schedule" ]; then
-            echo "Déjà vert ? sans objet sous ${event:-un déclencheur absent} : seul le run quotidien de main le demande."
-            exit 0
-          fi
 
           sha="${GITHUB_SHA:-}"
           case "$sha" in
@@ -544,21 +541,21 @@ jobs:
           [ -n "$api" ] || suite "adresse de l'API de la forge inconnue"
           [ -n "${RUNS_TOKEN:-}" ] || suite "pas de jeton du job"
 
-          # Une page de 50, la plus récente : le plafond de la forge, et la série verte qui y tient.
+          # Les runs de ce commit, toute branche et tout déclencheur : le vert d'un essai est sur la
+          # branche du producteur, et un run `pull_request` n'a pas de branche de tête. Une page de
+          # 50, le plafond de la forge : un commit en a bien moins, et une page qui ne les porte pas
+          # tous fait jouer la suite.
           page=$(mktemp) || suite "pas de fichier temporaire"
           code=$(curl -sS --max-time 60 -o "$page" -w '%{http_code}' \
             -H "Authorization: token ${RUNS_TOKEN}" -H "Accept: application/json" \
-            "${api%/}/repos/${repo}/actions/runs?branch=main&limit=50&page=1")
-          [ "$code" = "200" ] || suite "lecture des runs de main en échec (HTTP ${code:-aucun})"
+            "${api%/}/repos/${repo}/actions/runs?head_sha=${sha}&limit=50&page=1")
+          [ "$code" = "200" ] || suite "lecture des runs de ce commit en échec (HTTP ${code:-aucun})"
 
-          # `green <dernier run> <son déclencheur> <run où la suite a passé> <son déclencheur>`,
-          # ou `play <raison>`. Le run où la suite a passé est le premier de la série verte de ce
-          # commit : celui d'avant lui n'était pas un vert acquis, donc il a joué la suite.
+          # `green <run repris> <son déclencheur> <sa branche>`, ou `play <raison>`.
           verdict=$(python3 -I - "$page" "$sha" "$self" <<'PY'
           import json, os, re, sys
 
           page, sha, me = sys.argv[1], sys.argv[2], int(sys.argv[3])
-          ACQUIRED = ("schedule", "workflow_dispatch")
 
 
           def play(why):
@@ -567,7 +564,7 @@ jobs:
 
 
           def word(v):
-              return re.sub(r"[^A-Za-z0-9_.-]", "?", str(v))[:40]
+              return re.sub(r"[^A-Za-z0-9_./-]", "?", str(v))[:60]
 
 
           try:
@@ -580,54 +577,40 @@ jobs:
           if not isinstance(runs, list):
               play("réponse sans liste de runs")
 
+          for r in runs:
+              if not isinstance(r, dict) or type(r.get("id")) is not int:
+                  play("un run sans identifiant lisible")
+
+          # Le plus récent des runs du commit n'est sûr d'être lu que si la page les porte tous.
+          total = body.get("total_count")
+          if not (type(total) is int and total <= len(runs)):
+              play("la page lue ne porte pas tous les runs de ce commit (%s annoncés)" % word(total))
+
 
           def ci(r):
               p = r.get("path")
               return isinstance(p, str) and os.path.basename(p.split("@", 1)[0]) == "ci.yml"
 
 
-          mine = []
-          for r in runs:
-              if not isinstance(r, dict) or type(r.get("id")) is not int:
-                  play("un run sans identifiant lisible")
-              if r["id"] != me and r.get("head_branch") == "main" and ci(r):
-                  mine.append(r)
+          # Le filtre de la forge est relu ici : un run d'un autre commit ne compte jamais.
+          mine = [r for r in runs if r["id"] != me and r.get("head_sha") == sha and ci(r)]
           mine.sort(key=lambda r: r["id"], reverse=True)
           if not mine:
-              play("aucun autre run de ci.yml sur main")
-
-
-          def acquired(r):
-              return (
-                  r.get("head_sha") == sha
-                  and r.get("status") == "completed"
-                  and r.get("conclusion") == "success"
-                  and r.get("event") in ACQUIRED
-              )
-
+              play("aucun autre run de ci.yml sur ce commit")
 
           last = mine[0]
-          if not acquired(last):
+          if not (last.get("status") == "completed" and last.get("conclusion") == "success"):
               play(
-                  "dernier run %d de ci.yml sur main : %s, %s, %s, sur %s"
+                  "dernier autre run %d de ci.yml sur ce commit : %s, %s, %s"
                   % (
                       last["id"],
                       word(last.get("event")),
                       word(last.get("status")),
                       word(last.get("conclusion")),
-                      word(last.get("head_sha"))[:12],
                   )
               )
 
-          n = 0
-          while n < len(mine) and acquired(mine[n]):
-              n += 1
-          first = mine[n - 1]
-          total = body.get("total_count")
-          if n == len(mine) and not (type(total) is int and total <= len(runs)):
-              play("la série verte de ce commit dépasse la page lue : son premier run n'y est pas")
-
-          print("green %d %s %d %s" % (last["id"], last["event"], first["id"], first["event"]))
+          print("green %d %s %s" % (last["id"], word(last.get("event")), word(last.get("head_branch") or "-")))
           PY
           ) || suite "verdict sur les runs illisible"
 
@@ -637,9 +620,9 @@ jobs:
             *) suite "verdict sur les runs illisible" ;;
           esac
           set -- $verdict
-          [ "$#" -eq 5 ] || suite "verdict sur les runs illisible"
+          [ "$#" -eq 4 ] || suite "verdict sur les runs illisible"
 
-          echo "Déjà vert : ${sha} a son vert — dernier run ${2} (${3}) de ci.yml sur main, success sur ce commit ; la suite y a passé au run ${4} (${5}). La suite ne rejoue pas."
+          echo "Déjà vert : ${sha} a son vert — run ${2} (${3}, branche ${4}) de ci.yml, success sur ce commit. Ce run (${GITHUB_EVENT_NAME:-déclencheur absent}) le reprend tel quel : la suite ne rejoue pas."
           echo "already_green=true" >>"$GITHUB_OUTPUT"
           exit 0
           }
@@ -676,8 +659,8 @@ jobs:
       # <<< projet : chaînes
       # La suite du projet : la commande de `## Test` du CLAUDE.md, à l'identique, entre les marques
       # `projet : suite`. Garde son `if:` : c'est lui qui la saute sur un diff de documentation ou
-      # sur un commit de `main` déjà vert, et `!= 'true'` la joue quand ni la portée ni « Déjà vert »
-      # n'ont rien rendu. Une suite sort en 75 (prérequis indisponible, cf.
+      # sur un commit déjà vert, et `!= 'true'` la joue quand ni la portée ni « Déjà vert » n'ont
+      # rien rendu. Une suite sort en 75 (prérequis indisponible, cf.
       # `probe-test-relevance.yml`) quand un outil posé par un step précédent manque : un pod la
       # joue sans ces steps. La sonde, elle, rejoue d'abord les recettes de la partie `chaînes`,
       # dans leur ordre (la forme de step qu'elle y lit : `scripts/ci/README.md`).

@@ -15,7 +15,7 @@
 
 <p align="center"><strong><em>The same result, to the bit.</em></strong></p>
 
-<p align="center"><a href="https://zurp-embedded.github.io/starust/">Website</a> · <a href="docs/">Documentation</a> · <a href="https://github.com/zUrp-Embedded/starust/releases">Releases</a> · <a href="https://github.com/zUrp-Embedded">zUrp Embedded</a></p>
+<p align="center"><a href="https://zurp-embedded.github.io/starust/">Website</a> · <a href="7_Docs/">Documentation</a> · <a href="https://github.com/zUrp-Embedded/starust/releases">Releases</a> · <a href="https://github.com/zUrp-Embedded">zUrp Embedded</a></p>
 
 <p align="center"><strong>Work in progress — do not build yet</strong></p>
 
@@ -48,7 +48,7 @@ bibliothèque indépendante, et cinq outils en ligne de commande les pilotent.
 - **Des briques indépendantes.** Une bibliothèque ne tire que ce dont elle a besoin : `starmeter` ne
   dépend pas de `starprep`, et `starstack` fonctionne sans CUDA.
 
-Tous les chiffres, avec leurs dates et leurs conditions : [docs/performance.md](docs/performance.md)
+Tous les chiffres, avec leurs dates et leurs conditions : [7_Docs/performance.md](7_Docs/performance.md)
 (en anglais).
 
 ## En bref
@@ -87,7 +87,7 @@ Les cartes graphiques AMD ne sont pas prises en charge.
 | `starsynth` | fabrique des brutes synthétiques à vérité connue (ciel, bruit, étoiles, pixels chauds), pour les tests |
 | `starsolve` | l'astrométrie : résout une liste d'étoiles en une solution WCS avec SIP |
 
-Ce qu'expose chaque crate : [docs/crates.md](docs/crates.md) (en anglais).
+Ce qu'expose chaque crate : [7_Docs/crates.md](7_Docs/crates.md) (en anglais).
 
 ### Les outils en ligne de commande
 
@@ -103,7 +103,7 @@ Les outils partagent la même forme : `--help`, `--version`, `--config` (JSON), 
 0 (succès), 1 (échec du travail) et 2 (erreur d'usage). Leurs défauts sont les plus sobres : un fil,
 et, pour ce qui change le résultat, le meilleur mécanisme mesuré (RCD pour le dématriçage).
 `starsolve` ne suit pas encore entièrement ce modèle. Ses options, et la liste exacte des options de
-chaque outil, sont provisoires : [docs/tools.md](docs/tools.md) (en anglais).
+chaque outil, sont provisoires : [7_Docs/tools.md](7_Docs/tools.md) (en anglais).
 
 ### Les formats d'échange
 
@@ -117,7 +117,7 @@ chaque outil, sont provisoires : [docs/tools.md](docs/tools.md) (en anglais).
   provisoires.
 
 Les nombres s'écrivent au plus court décimal qui se relit au même binary64. Le détail :
-[docs/formats.md](docs/formats.md) (en anglais).
+[7_Docs/formats.md](7_Docs/formats.md) (en anglais).
 
 ## Installation
 
@@ -150,12 +150,12 @@ Les commandes d'installation des quatre autres outils ne sont pas encore écrite
 
 ## La documentation
 
-La documentation est dans [docs/](docs/), en anglais :
+La documentation est dans [7_Docs/](7_Docs/), en anglais :
 
-- [docs/crates.md](docs/crates.md) : les neuf crates et ce qu'elles exposent.
-- [docs/tools.md](docs/tools.md) : les cinq outils en ligne de commande et leurs options.
-- [docs/formats.md](docs/formats.md) : les formats d'échange.
-- [docs/performance.md](docs/performance.md) : les chiffres de vitesse et de mémoire, avec leurs
+- [7_Docs/crates.md](7_Docs/crates.md) : les neuf crates et ce qu'elles exposent.
+- [7_Docs/tools.md](7_Docs/tools.md) : les cinq outils en ligne de commande et leurs options.
+- [7_Docs/formats.md](7_Docs/formats.md) : les formats d'échange.
+- [7_Docs/performance.md](7_Docs/performance.md) : les chiffres de vitesse et de mémoire, avec leurs
   dates.
 
 ## État et feuille de route
@@ -209,7 +209,7 @@ library, and five command-line tools drive them.
 - **Independent building blocks.** A library pulls in only what it needs: `starmeter` does not
   depend on `starprep`, and `starstack` works without CUDA.
 
-All the figures, with their dates and conditions: [docs/performance.md](docs/performance.md).
+All the figures, with their dates and conditions: [7_Docs/performance.md](7_Docs/performance.md).
 
 ## At a glance
 
@@ -246,7 +246,7 @@ AMD graphics cards are not supported.
 | `starsynth` | builds synthetic raw frames with a known truth (sky, noise, stars, hot pixels), for tests |
 | `starsolve` | astrometry: solves a list of stars into a WCS solution with SIP |
 
-What each crate exposes: [docs/crates.md](docs/crates.md).
+What each crate exposes: [7_Docs/crates.md](7_Docs/crates.md).
 
 ### The command-line tools
 
@@ -262,7 +262,7 @@ The tools share the same shape: `--help`, `--version`, `--config` (JSON), and th
 (success), 1 (the work failed) and 2 (usage error). Their defaults are the most sober: one thread, and,
 for what changes the result, the best mechanism measured (RCD for demosaicing). `starsolve` does not
 follow this model fully yet. Its options, and the exact list of options of every tool, are
-provisional: [docs/tools.md](docs/tools.md).
+provisional: [7_Docs/tools.md](7_Docs/tools.md).
 
 ### The exchange formats
 
@@ -275,7 +275,7 @@ provisional: [docs/tools.md](docs/tools.md).
   provisional.
 
 Numbers are written as the shortest decimal that reads back to the same binary64. Details:
-[docs/formats.md](docs/formats.md).
+[7_Docs/formats.md](7_Docs/formats.md).
 
 ## Installation
 
@@ -308,12 +308,12 @@ The install commands of the other four tools are not written here yet.
 
 ## Documentation
 
-The documentation is in [docs/](docs/):
+The documentation is in [7_Docs/](7_Docs/):
 
-- [docs/crates.md](docs/crates.md): the nine crates and what they expose.
-- [docs/tools.md](docs/tools.md): the five command-line tools and their options.
-- [docs/formats.md](docs/formats.md): the exchange formats.
-- [docs/performance.md](docs/performance.md): the speed and memory figures, with their dates.
+- [7_Docs/crates.md](7_Docs/crates.md): the nine crates and what they expose.
+- [7_Docs/tools.md](7_Docs/tools.md): the five command-line tools and their options.
+- [7_Docs/formats.md](7_Docs/formats.md): the exchange formats.
+- [7_Docs/performance.md](7_Docs/performance.md): the speed and memory figures, with their dates.
 
 ## Status & roadmap
 

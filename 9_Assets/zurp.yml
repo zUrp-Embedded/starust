@@ -11,7 +11,7 @@ category:
 section: libraries
 status: wip
 kinds: [software]
-docs: https://github.com/zUrp-Embedded/starust/tree/main/docs
+docs: https://github.com/zUrp-Embedded/starust/tree/main/7_Docs
 
 description:
   en:
@@ -63,7 +63,7 @@ measurements:
     - quantity: Energy per frame at 80 % load (CPU package, net of idle)
       value: 11.47
       unit: J
-      protocol: BENCHMARKS.md#package-energy-per-frame
+      protocol: 7_Docs/benchmarks.md#package-energy-per-frame
       reference:
         name: ALS (Python, als-app fork)
         value: 14.31
@@ -71,7 +71,7 @@ measurements:
     - quantity: DRAM energy per frame at 80 % load (net of idle)
       value: 0.44
       unit: J
-      protocol: BENCHMARKS.md#dram-energy-per-frame
+      protocol: 7_Docs/benchmarks.md#dram-energy-per-frame
       reference:
         name: ALS (Python, als-app fork)
         value: 0.83
@@ -79,7 +79,7 @@ measurements:
     - quantity: Frames processed per second at 80 % load
       value: 2.53
       unit: frames/s
-      protocol: BENCHMARKS.md#frames-per-second
+      protocol: 7_Docs/benchmarks.md#frames-per-second
       reference:
         name: ALS (Python, als-app fork)
         value: 1.56
@@ -87,11 +87,11 @@ measurements:
     - quantity: Median live latency at 80 % load
       value: 320.2
       unit: ms
-      protocol: BENCHMARKS.md#median-live-latency
+      protocol: 7_Docs/benchmarks.md#median-live-latency
     - quantity: Peak memory (RSS) at 80 % load
       value: 664
       unit: MB
-      protocol: BENCHMARKS.md#peak-memory
+      protocol: 7_Docs/benchmarks.md#peak-memory
 
 fileStatus:
   en:
